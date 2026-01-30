@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Sản Phẩm</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📦 Quản Lý Sản Phẩm</h1>
+            <p class="subtitle">Hệ thống quản lý sản phẩm hiện đại</p>
+        </header>
+
+        <div class="controls">
+            <!-- Tìm kiếm -->
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="🔍 Tìm kiếm theo tên sản phẩm..." 
+                    class="search-input"
+                >
+            </div>
+
+            <!-- Nút sắp xếp -->
+            <div class="sort-buttons">
+                <button id="sortNameAsc" class="btn btn-sort">⬆️ Tên A-Z</button>
+                <button id="sortNameDesc" class="btn btn-sort">⬇️ Tên Z-A</button>
+                <button id="sortPriceAsc" class="btn btn-sort">💰 Giá Thấp</button>
+                <button id="sortPriceDesc" class="btn btn-sort">💰 Giá Cao</button>
+            </div>
+
+            <!-- Chọn số dòng/trang -->
+            <div class="pagination-controls">
+                <label for="itemsPerPage">Hiển thị:</label>
+                <select id="itemsPerPage" class="select-input">
+                    <option value="5">5 / trang</option>
+                    <option value="10" selected>10 / trang</option>
+                    <option value="20">20 / trang</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Bảng sản phẩm -->
+        <div class="table-wrapper">
+            <table class="product-table">
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Hình Ảnh</th>
+                        <th>Tên Sản Phẩm</th>
+                        <th>Giá</th>
+                        <th>Danh Mục</th>
+                        <th>Mô Tả</th>
+                    </tr>
+                </thead>
+                <tbody id="productTableBody">
+                    <tr class="loading">
+                        <td colspan="6">⏳ Đang tải dữ liệu...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Phân trang -->
+        <div class="pagination-container">
+            <button id="prevBtn" class="btn btn-pagination">← Trước</button>
+            <div class="pagination-info">
+                <span>Trang <span id="currentPage">1</span> / <span id="totalPages">1</span></span>
+            </div>
+            <button id="nextBtn" class="btn btn-pagination">Sau →</button>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>API: https://api.escuelajs.co/api/v1/products | © 2026</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

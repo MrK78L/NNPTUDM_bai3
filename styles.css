@@ -1,0 +1,448 @@
+/* CSS Chính */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 40px 30px;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.subtitle {
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+/* Controls */
+.controls {
+    padding: 25px 30px;
+    background: #f8f9fa;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 20px;
+    align-items: center;
+    border-bottom: 1px solid #e9ecef;
+    flex-wrap: wrap;
+}
+
+.search-box {
+    width: 100%;
+}
+
+.search-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 1em;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Nút Sắp xếp */
+.sort-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95em;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-sort {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.btn-sort:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+
+.btn-sort:active {
+    transform: translateY(0);
+}
+
+/* Pagination Controls */
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.pagination-controls label {
+    font-weight: 500;
+    color: #333;
+}
+
+.select-input {
+    padding: 8px 12px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 0.95em;
+    cursor: pointer;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+.select-input:hover,
+.select-input:focus {
+    border-color: #667eea;
+    outline: none;
+}
+
+/* Table */
+.table-wrapper {
+    overflow-x: auto;
+    padding: 0;
+}
+
+.product-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.product-table thead {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.product-table th {
+    padding: 16px;
+    text-align: left;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    letter-spacing: 0.5px;
+}
+
+.product-table tbody tr {
+    border-bottom: 1px solid #ddd;
+    transition: background-color 0.2s ease;
+}
+
+/* Dòng xen kẽ đen trắng - Dòng lẻ trắng */
+.product-table tbody tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+/* Dòng chẵn - Màu xám đen nhẹ */
+.product-table tbody tr:nth-child(even) {
+    background-color: #2d3436;
+    color: #ffffff;
+}
+
+.product-table tbody tr:nth-child(even) .product-name {
+    color: #ffffff;
+}
+
+.product-table tbody tr:nth-child(even) .product-description {
+    color: #e0e0e0;
+}
+
+.product-table tbody tr:nth-child(even) .product-category {
+    background: rgba(102, 126, 234, 0.3);
+    color: #fff;
+}
+
+.product-table tbody tr:nth-child(even) td:first-child {
+    color: #fff;
+}
+
+.product-table tbody tr:hover {
+    background-color: #667eea;
+    color: #ffffff;
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.product-table tbody tr:hover .product-name {
+    color: #ffffff;
+}
+
+.product-table tbody tr:hover .product-description {
+    color: #ffffff;
+}
+
+.product-table tbody tr:hover .product-category {
+    background: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+}
+
+.product-table tbody tr:hover td:first-child {
+    color: #ffffff;
+}
+
+.product-table td {
+    padding: 16px;
+    font-size: 0.95em;
+}
+
+.product-table td:first-child {
+    font-weight: 600;
+    color: #667eea;
+}
+
+/* Hình ảnh sản phẩm */
+.product-image {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    background: white;
+    padding: 8px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.product-table tbody tr:nth-child(even) .product-image {
+    background: #4a4a4a;
+}
+
+.product-image:hover {
+    transform: scale(1.15);
+}
+
+/* Tên sản phẩm */
+.product-name {
+    font-weight: 600;
+    color: #333;
+    max-width: 300px;
+    word-wrap: break-word;
+}
+
+/* Giá */
+.product-price {
+    font-weight: 700;
+    color: #667eea;
+    font-size: 1.1em;
+}
+
+.product-table tbody tr:nth-child(even) .product-price {
+    color: #ffd700;
+}
+
+.product-table tbody tr:hover .product-price {
+    color: #ffffff;
+}
+
+/* Danh mục */
+.product-category {
+    background: #f0f3ff;
+    color: #667eea;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: 500;
+    display: inline-block;
+}
+
+/* Mô tả */
+.product-description {
+    color: #666;
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.loading {
+    text-align: center;
+    color: #999;
+}
+
+.no-results {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+}
+
+/* Pagination */
+.pagination-container {
+    padding: 25px 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    background: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+}
+
+.pagination-info {
+    font-weight: 500;
+    color: #333;
+    min-width: 150px;
+    text-align: center;
+}
+
+.btn-pagination {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 10px 20px;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.btn-pagination:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+
+.btn-pagination:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Footer */
+.footer {
+    background: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+    padding: 20px;
+    text-align: center;
+    color: #999;
+    font-size: 0.9em;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .controls {
+        grid-template-columns: 1fr;
+    }
+
+    .sort-buttons {
+        width: 100%;
+    }
+
+    .pagination-controls {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .product-table th,
+    .product-table td {
+        padding: 12px;
+        font-size: 0.85em;
+    }
+
+    .product-image {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 1.8em;
+    }
+
+    .controls {
+        grid-template-columns: 1fr;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .sort-buttons {
+        width: 100%;
+        grid-column: 1 / -1;
+    }
+
+    .btn-sort {
+        flex: 1;
+        min-width: 80px;
+    }
+
+    .product-table {
+        font-size: 0.85em;
+    }
+
+    .product-table th,
+    .product-table td {
+        padding: 10px;
+    }
+
+    .product-description {
+        display: none;
+    }
+
+    .pagination-container {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.product-table tbody tr {
+    animation: fadeIn 0.3s ease;
+}
+
+/* Scroll bar styling */
+.table-wrapper::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-wrapper::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 4px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #764ba2;
+}
